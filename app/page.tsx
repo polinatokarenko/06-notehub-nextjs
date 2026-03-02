@@ -1,6 +1,6 @@
-import css from "./page.module.css";
+import css from "./Home.module.css";
 
-export default function App () {
+export default function Home () {
   return (
     <main>
       <div className={css.container}>
