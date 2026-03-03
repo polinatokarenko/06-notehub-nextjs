@@ -1,4 +1,5 @@
 "use client"
+
 /*css*/
 import css from "./Notes.module.css";
 
@@ -13,8 +14,6 @@ import Pagination from "@/components/Pagination/Pagination";
 import Modal from "@/components/Modal/Modal";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import SearchBox from "@/components/SearchBox/SearchBox";
-import ErrorMessage from "@/components/ErrorMessage/ErrorMessage";
-import Loader from "@/components/Loader/Loader";
 
 /*services*/
 import { fetchNotes } from "@/lib/api";
@@ -37,7 +36,7 @@ export default function NotesClient() {
     const [search, setSearch] = useState<string>("");
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     
-    const { data, isSuccess, isError, isLoading, isFetching, isFetched } = useQuery<FetchNotesResponse>({
+    const { data, isSuccess, isFetching, isFetched } = useQuery<FetchNotesResponse>({
         queryKey: ["notes", search, page],
         queryFn: () => fetchNotes({ search, page, perPage }),
         placeholderData: keepPreviousData,
@@ -67,8 +66,6 @@ export default function NotesClient() {
     return (
     <div className={css.app}>
       <Toaster />
-      {isLoading && <Loader />}
-      {isError && <ErrorMessage />}
       <header className={css.toolbar}>
         <SearchBox onSearch={handleSearch} />
         {(data?.totalPages ?? 0) > 1 && <Pagination page={page} setPage={setPage} totalPages={data?.totalPages ?? 0} />}

@@ -10,6 +10,9 @@ import type { Note } from "../../types/note";
 /*services*/
 import { deleteNote } from "@/lib/api";
 
+/*link component*/
+import Link from "next/link";
+
 interface NoteListProps {
   notes: Note[],
 }
@@ -34,6 +37,7 @@ export default function NoteList({ notes }: NoteListProps) {
             <p className={css.content}>{note.content}</p>
             <div className={css.footer}>
               <span className={css.tag}>{note.tag}</span>
+              <Link href={`/notes/${note.id}`}>View details</Link>
               <button
                 className={css.button}
                 onClick={() => deleteMutation.mutate(note.id)}

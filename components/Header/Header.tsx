@@ -1,4 +1,7 @@
+/*css*/
 import css from "./Header.module.css";
+
+/*link component*/
 import Link from "next/link";
 
 export default function Header() {
