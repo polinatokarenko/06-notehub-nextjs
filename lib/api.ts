@@ -4,8 +4,11 @@ import axios from "axios";
 /*types*/
 import type { Note } from "../types/note";
 
+export const runtime = "nodejs";
+
 const token = process.env.NOTEHUB_TOKEN;
-console.log("NEXT_PUBLIC_NOTEHUB_TOKEN =", process.env.NEXT_PUBLIC_NOTEHUB_TOKEN);
+
+console.log("RUNTIME:", process.env.NOTEHUB_TOKEN ? "NODE" : "NO TOKEN");
 
 const api = axios.create({
   baseURL: "https://notehub-public.goit.study/api",
