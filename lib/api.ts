@@ -39,9 +39,7 @@ export async function fetchNotes({ search, tag, sortBy, page, perPage }: FetchNo
 }
 
 export async function fetchNoteById(id: string) {
-  const res = await api.get<Note>(`/notes/${id}`, {
-    params: { id },
-  });
+  const res = await api.get<Note>(`/notes/${id}`);
 
   return res.data;
 }
