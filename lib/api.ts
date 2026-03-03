@@ -6,9 +6,7 @@ import type { Note } from "../types/note";
 
 export const runtime = "nodejs";
 
-const token = process.env.NOTEHUB_TOKEN;
-
-console.log("RUNTIME:", process.env.NOTEHUB_TOKEN ? "NODE" : "NO TOKEN");
+const token = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 
 const api = axios.create({
   baseURL: "https://notehub-public.goit.study/api",
