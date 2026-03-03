@@ -11,10 +11,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useId } from "react";
 
 /*services*/
-import { createNote } from "../../services/noteService";
+import { createNote } from "@/lib/api";
 
 /*types*/
-import type { CreateNoteProps } from "../../services/noteService";
+import type { CreateNoteProps } from "@/lib/api";
 
 
 interface NoteFormProps {
